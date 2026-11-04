@@ -144,7 +144,7 @@ Visible focus states. Keyboard navigable.
 
 ## Cookies & analytics
 - js/consent.js holds the GA4 Measurement ID: G-M3T1QPVGNV (property iskostudio.com, created on the
-  ISKO Google account iskostudio.inbox@gmail.com, 30 Oct 2026). Google Analytics loads only after the
+  ISKO Google account, 30 Oct 2026). The ID is public by design; it is not a secret. Google Analytics loads only after the
   visitor presses Accept; "Cookie settings" in every footer lets them change their mind. If GA_ID is
   emptied, the card and the footer link disappear and nothing loads.
 - privacy.html sections 2, 3, 4 and 6 (#cookies) describe the analytics. Change them in the same
@@ -152,3 +152,20 @@ Visible focus states. Keyboard navigable.
   off in the GA account; the policy says so.
 - Test links set window.ISKO_CONSENT_PREVIEW = true: the card shows but Analytics never loads.
 - Accept and Decline stay the same size and weight. No pre-ticked choices, no "accept to continue".
+
+## Security (audited 4 Nov 2026)
+- This repo is PUBLIC. Never commit keys, tokens, passwords, .env files, client details, lead lists or
+  login emails. Public-by-design IDs are fine: the GA Measurement ID and the Formspree form ID.
+- Every page has a Content-Security-Policy meta tag: scripts only from this site and Google Tag
+  Manager, inline scripts only by their exact SHA-256 hash, data only to Formspree and Google
+  Analytics, forms only to Formspree. After changing ANY inline <script> (the theme snippet, the
+  speculation rules, start.html's redirect) or adding a page, run `python3 _tools/csp/check.py --fix`,
+  then load every page and check the console for CSP errors. A new outside service (a font, an embed,
+  a booking widget) must be added to the policy in _tools/csp/check.py, or the browser blocks it.
+- Visitor input never becomes code: put text in with textContent, never innerHTML; never read
+  location.hash or the query string into the page.
+- Outside links that open a new tab carry rel="noopener". No inline onclick= handlers (the policy
+  blocks them).
+- GitHub Pages cannot send security headers, so clickjacking protection (frame-ancestors) needs a host
+  that can, such as Cloudflare Pages (see the hosting plan in Drive).
+
