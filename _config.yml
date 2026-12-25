@@ -3,3 +3,7 @@
 exclude:
   - CLAUDE.md
   - README.md
+
+# Serve the security contact file (Jekyll skips folders starting with a dot)
+include:
+  - .well-known

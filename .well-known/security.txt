@@ -1,0 +1,4 @@
+Contact: mailto:contact@iskostudio.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://iskostudio.com/.well-known/security.txt
