@@ -1161,6 +1161,7 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
+  min-width: 0; /* let the card shrink to its grid column on narrow phones */
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1243,9 +1244,6 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   font-size: 0.8125rem;
   color: var(--text-muted);
   margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Review modal */
