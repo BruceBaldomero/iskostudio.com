@@ -316,6 +316,32 @@ p, li, dd, blockquote { text-wrap: pretty; }
   color: var(--nav-text);
 }
 
+/* Glass capsule: where the browser can blur what's behind it, the capsule
+   turns see-through so the mat and the page show through as you scroll.
+   68% tint and brighter link text keep the menu at 5:1 or better even over
+   the plain white sections. Browsers without blur, and visitors who ask for
+   less transparency, keep the solid capsule above. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    --nav-text: rgba(245, 245, 245, 0.86);
+    --nav-glass: rgba(14, 14, 14, 0.68);
+  }
+  .header-inner {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 55%),
+      var(--nav-glass);
+    -webkit-backdrop-filter: blur(20px) saturate(170%); /* taste-skill-ignore: the sticky nav */
+    backdrop-filter: blur(20px) saturate(170%); /* taste-skill-ignore: the sticky nav */
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 12px 32px -16px rgba(0, 0, 0, 0.45); /* taste-skill-ignore: the sticky nav floats */
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header-inner { background: var(--nav-solid); }
+}
+
 /* The ISKO. wordmark: Schibsted Grotesk 800 S K O, a plain-bar I and the
    green full stop, drawn once per page (#isko-wordmark) and reused. Letters
    take currentColor; the dot takes --wm-dot. */
