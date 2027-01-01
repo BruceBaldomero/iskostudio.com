@@ -1074,16 +1074,16 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   vertical-align: top;
 }
 .compare-table tbody th { border-top: 1px solid var(--hairline); }
-/* highlighted ISKO column */
+/* the ISKO column: a solid ink strip (light in dark mode), so it's clear whose column it is */
 .compare-table thead th.th-isko,
 .compare-table td.td-isko {
-  background: var(--tint-soft);
-  color: var(--ink);
-  font-weight: 500;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-weight: 600;
 }
-.compare-table thead th.th-isko { border-radius: 6px 6px 0 0; }
-.compare-table tbody tr:last-child td.td-isko { border-radius: 0 0 6px 6px; }
-.compare-table td.td-isko { border-top-color: var(--tint-soft-line); }
+.compare-table thead th.th-isko { border-radius: var(--radius-tile) var(--radius-tile) 0 0; padding-top: 14px; border-bottom-color: color-mix(in srgb, var(--on-accent) 14%, transparent); }
+.compare-table tbody tr:last-child td.td-isko { border-radius: 0 0 var(--radius-tile) var(--radius-tile); }
+.compare-table td.td-isko { border-top-color: color-mix(in srgb, var(--on-accent) 14%, transparent); }
 
 /* Mobile: stack each row into its own card */
 @media (max-width: 680px) {
@@ -1103,9 +1103,11 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
     white-space: normal;
     border-top: 0;
   }
+  /* label and answer in two lined-up columns, so every answer starts at the same place */
   .compare-table tbody td {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 7.2em 1fr;
+    align-items: baseline;
     gap: var(--s-2);
     padding: 0.5em 0;
     border-top: 1px solid var(--hairline);
@@ -1119,13 +1121,17 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
     color: var(--text-muted);
     flex: none;
   }
-  .compare-table td.td-isko {
-    background: var(--tint-soft);
-    border-radius: 4px;
-    padding: 0.5em 0.6em;
-    margin-top: 4px;
+  /* ISKO last, in bold, below a thick ink rule: no box */
+  .compare-table td.td-isko,
+  .compare-table tbody tr:last-child td.td-isko {
+    background: none;
+    border-radius: 0;
+    padding: 0.6em 0;
+    color: var(--ink);
+    font-weight: 700;
+    border-top: 2px solid var(--ink);
   }
-  .compare-table td.td-isko::before { color: var(--accent-hover); }
+  .compare-table td.td-isko::before { color: var(--ink); font-weight: 700; }
 }
 
 /* ---------- About ---------- */
@@ -1163,27 +1169,24 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
 .about-chips li {
   position: relative;
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 0.01em;
   color: var(--text-muted);
-  background: var(--surface);
-  border: 0;
-  border-radius: 999px;
-  padding: 0.5em 0.95em 0.5em 2em;
-  align-self: flex-start;
+  padding-left: 18px; /* a plain list with green dots: no fill, so it never looks like a button */
   max-width: 100%;
 }
 .about-chips li::before {
   content: "";
   position: absolute;
-  left: 0.85em;
+  left: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--dot);
 }
+.about-chips { gap: var(--s-1); }
 
 /* ---------- Reviews ---------- */
 .testimonials .section-head { margin-bottom: var(--s-4); }
@@ -1440,16 +1443,18 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
 }
 .art-head { display: flex; align-items: center; gap: 10px; font-weight: 500; }
 .art-head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+/* a quiet note in the card's corner: green dot and grey text, no pill */
 .art-chip {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(245, 245, 245, 0.12);
-  color: var(--accent-on-dark);
+  color: var(--panel-muted);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 400;
 }
+.art-chip::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--dot-on-dark); }
 .art-label {
   font-size: 0.8125rem;
   font-weight: 600;
