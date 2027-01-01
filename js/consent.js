@@ -4,6 +4,22 @@
    Measurement ID is set below, nothing shows and nothing loads: there are
    no cookies to ask about.
    ========================================================= */
+/* Footer year: the page says the year it was last edited; this keeps it
+   current. Runs on every page (all of them load this file), even with
+   Analytics switched off. */
+(function () {
+  "use strict";
+  function setYear() {
+    var y = String(new Date().getFullYear());
+    var els = document.querySelectorAll(".js-year");
+    for (var i = 0; i < els.length; i++) {
+      if (Number(y) > Number(els[i].textContent)) els[i].textContent = y;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setYear);
+  else setYear();
+})();
+
 (function () {
   "use strict";
 

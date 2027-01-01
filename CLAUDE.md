@@ -131,8 +131,8 @@ Visible focus states. Keyboard navigable.
   Small images ship a phone-sized copy via srcset (the Mukha page thumbs have -320.webp, the phone
   screenshot -300.webp); keep the sizes attribute in step with the layout.
 - 404.html is served at whatever missing URL was asked for, so every path in it starts with "/".
-- Every January: change the footer year (© YYYY ISKO Studio) on every page, and the sitemap dates of
-  pages that changed. security.txt expires at the end of 2027: renew its Expires line before then.
+- The footer year updates itself (js/consent.js sets every .js-year to the current year; the year in
+  the HTML is only the fallback). Every January, update the sitemap dates of pages that changed. security.txt expires at the end of 2027: renew its Expires line before then.
 - Links and buttons outside running text are at least 24px tall to tap (footer links get 4px
   padding top and bottom).
 - Load Google Fonts efficiently (preconnect, only the weights listed above).
