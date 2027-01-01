@@ -1,0 +1,53 @@
+# Monthly check of the things only the owner can fix (domain, certificate,
+# DMARC, broken links). If anything needs action it opens or updates one issue
+# titled "Monthly website check" and the run fails, so GitHub emails the owner.
+# On pull requests it also checks the security policy (CSP) on every page.
+name: Health
+
+on:
+  schedule:
+    - cron: "17 7 2 * *"   # 2nd of each month, 07:17 UTC
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  csp:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Security policy is up to date on every page
+        run: python3 _tools/csp/check.py
+
+  health:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site and accounts
+        id: check
+        run: |
+          set +e
+          python3 _tools/upkeep/health.py > report.md
+          code=$?
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue
+        if: steps.check.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Monthly website check"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md || echo "Could not open an issue (are Issues switched on?)."
+          fi
+          exit 1

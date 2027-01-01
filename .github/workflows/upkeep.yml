@@ -1,0 +1,38 @@
+# Keeps dates on the site current without anyone touching it.
+# - sitemap.xml: each page's <lastmod> follows the last commit that changed it.
+# - security.txt: renewed for a year when under 60 days are left.
+# Commits straight to main only when one of those files changes.
+name: Upkeep
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html", "sitemap.xml"]
+  schedule:
+    - cron: "41 5 1 * *"   # 1st of each month, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upkeep
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, for the real last-changed dates
+      - name: Update dates
+        run: python3 _tools/upkeep/upkeep.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "Nothing to update."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml .well-known/security.txt
+          git commit -m "Upkeep: update sitemap dates / security.txt expiry"
+          git push

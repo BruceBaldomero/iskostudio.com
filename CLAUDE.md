@@ -131,8 +131,13 @@ Visible focus states. Keyboard navigable.
   Small images ship a phone-sized copy via srcset (the Mukha page thumbs have -320.webp, the phone
   screenshot -300.webp); keep the sizes attribute in step with the layout.
 - 404.html is served at whatever missing URL was asked for, so every path in it starts with "/".
-- The footer year updates itself (js/consent.js sets every .js-year to the current year; the year in
-  the HTML is only the fallback). Every January, update the sitemap dates of pages that changed. security.txt expires at the end of 2027: renew its Expires line before then.
+- Dates look after themselves; don't edit them by hand:
+  - the footer year: js/consent.js sets every .js-year to the current year (the HTML year is the fallback);
+  - sitemap.xml <lastmod> and security.txt's Expires: .github/workflows/upkeep.yml (_tools/upkeep/upkeep.py)
+    runs on every push to main and monthly, and commits to main when they change.
+  - .github/workflows/health.yml (_tools/upkeep/health.py) checks the domain, certificate, DMARC, pages and
+    outside links monthly and opens a "Monthly website check" issue when the owner needs to act. On pull
+    requests it runs the CSP check. These workflows are checks and upkeep, not a build step.
 - Links and buttons outside running text are at least 24px tall to tap (footer links get 4px
   padding top and bottom).
 - Load Google Fonts efficiently (preconnect, only the weights listed above).
