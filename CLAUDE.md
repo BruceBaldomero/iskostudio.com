@@ -103,6 +103,9 @@ No accent colour beyond ink. Success/error colours are for form states only.
   control has an :active press state; small icon buttons get a 44px hit area.
 - Buttons: solid near-black pill primary with white text (white with ink text on the mat);
   the secondary is a quiet grey-filled pill or a text link with an arrow. Subtle hover.
+- Floating notes on the hero preview (.float-card): dark frosted glass like the nav (62% tint, solid
+  fallback, still bobbing) with a small pointer tail towards the site. Plain words, no pills or dots, so
+  they never look like buttons.
 - Cards (work items): image-led, real client screenshots in a browser frame, minimal
   text, hover reveals a small "View" cue. Consistent aspect ratios.
 - Links in body: ink, underline on hover.

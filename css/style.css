@@ -552,17 +552,40 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
 }
+/* Floating notes about the project: dark glass like the nav, with a small tail
+   pointing at the site, so they read as notes, not buttons. They only ever sit
+   on the mat or the screenshot; at 62% tint all their text passes AA over both. */
 .float-card {
   position: absolute;
   z-index: 3;
   padding: 12px 16px;
   border: 0;
   border-radius: var(--radius-tile);
-  background: var(--surface);
+  background: var(--nav-solid); /* browsers without blur, and reduced transparency */
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink);
+  font-weight: 400;
+  color: #F5F5F5;
   animation: float-in 600ms var(--ease) both, bob 6s ease-in-out infinite alternate;
+}
+/* the tail: a small triangle in the note's own fill, just outside its edge */
+.float-card::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+}
+.fc-langs::after, .fc-scope::after { top: -9px; width: 16px; height: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.fc-langs::after { left: 22px; }
+.fc-scope::after { left: 24px; }
+.fc-before::after { right: -9px; top: calc(50% - 8px); width: 9px; height: 16px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .float-card, .float-card::after {
+    background: rgba(14, 14, 14, 0.62);
+    -webkit-backdrop-filter: blur(14px) saturate(160%); /* taste-skill-ignore: floating notes match the nav */
+    backdrop-filter: blur(14px) saturate(160%); /* taste-skill-ignore: floating notes match the nav */
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .float-card, .float-card::after { background: var(--nav-solid); }
 }
 .fc-label {
   display: block;
@@ -570,21 +593,15 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--text-muted);
+  color: rgba(245, 245, 245, 0.72);
 }
 .fc-row { display: flex; align-items: baseline; gap: 10px; }
 .fc-row + .fc-row { margin-top: 6px; }
 .fc-row .fc-label { min-width: 3.2em; }
-.fc-row:last-child .fc-label { color: var(--accent-hover); }
-.fc-chips { display: flex; gap: 6px; list-style: none; padding: 0; margin-top: 8px; }
-.fc-chips li {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--tint);
-  font-size: 0.8125rem;
-}
-.fc-scope { display: inline-flex; align-items: center; gap: 8px; }
-.fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.fc-row:last-child .fc-label { color: var(--dot-on-dark); }
+/* languages as plain words with a middle dot, not pills */
+.fc-chips { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin-top: 6px; }
+.fc-chips li + li::before { content: "\00B7"; margin: 0 6px; color: rgba(245, 245, 245, 0.6); }
 .fc-before { left: -36px; bottom: 16%; animation-delay: 450ms, 1050ms; animation-duration: 600ms, 6.5s; }
 .fc-langs  { right: -32px; top: 12%; animation-delay: 550ms, 0ms; animation-duration: 600ms, 5.5s; }
 .fc-scope  { left: 34%; bottom: -20px; animation-delay: 650ms, 2100ms; animation-duration: 600ms, 7s; }
@@ -637,9 +654,12 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   .phone-frame img { border-radius: 14px; }
   .phone-frame::before { top: 8px; height: 4px; }
   .fc-langs { right: 8px; top: -30px; }
+  /* here the notes hang off the top and bottom of the window: tails point into it */
+  .fc-langs::after { top: auto; bottom: -9px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .fc-before::after { right: auto; left: 22px; top: -9px; width: 16px; height: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .fc-scope { display: none; }
   .browser-url { display: none; }
-  .fc-chips li { font-size: 0.8125rem; padding: 2px 8px; }
+  .fc-chips li { font-size: 0.8125rem; }
   .hero-showcase-cap { margin-top: 56px; }
 }
 
