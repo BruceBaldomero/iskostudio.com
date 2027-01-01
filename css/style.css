@@ -2159,15 +2159,34 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
   @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 620px) {
 
     /* 1. the work rises */
-    .scene-hero { height: 240svh; view-timeline: --hero-scene block; }
+    .scene-hero {
+      height: 240svh;
+      view-timeline: --hero-scene block;
+      /* the preview's width, used below to place it and to find where it peeks in */
+      --hero-w: min(1100px, 84vw);
+      /* Where the top of the preview sits before you scroll. It follows from the
+         rules below: the showcase is centred at 54% of the screen, and hero-rise
+         starts it 74svh lower at 78% size. The scroll padding (--scroll-pad) means
+         the page opens about 90px into the timeline, which lifts it ~70px. The
+         frame is the 1400x773 screenshot plus its 32px bar, with the caption 62px
+         under it. Checked against the live page at 1280x720 to 2560x1440 (within 4px).
+         Change this if the keyframes, the 54%, the screenshot's shape or
+         --scroll-pad change. */
+      --hero-peek-top: calc(128svh - 0.2275 * var(--hero-w) - 115px);
+    }
+    /* the copy sits centred between the nav and the top of the peeking preview
+       (or the bottom of the screen, on screens so tall the preview starts below it) */
     .scene-hero .hero-pin {
       position: sticky;
       top: 0;
       height: 100svh;
       overflow: clip;
-      padding-block: calc(68px + clamp(28px, 6svh, 64px)) 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: safe center;
+      padding-block: 68px max(0px, calc(100svh - var(--hero-peek-top)));
     }
-    .scene-hero .hero-inner { position: static; }
+    .scene-hero .hero-inner { position: static; width: 100%; }
     .scene-hero .hero-title { font-size: clamp(3rem, min(12.5vw, 16svh), 8.25rem); }
     .scene-hero .hero-copy,
     .scene-hero .hero-stage,
@@ -2182,15 +2201,18 @@ body:has(main > .hero:first-child) .site-header { margin-bottom: -68px; }
       position: absolute;
       left: 50%;
       top: 54%;
-      width: min(1100px, 84vw);
+      width: var(--hero-w);
       margin: 0;
       translate: -50% -50%;
       z-index: 2;
     }
     .scene-hero .hero-stage { animation-name: hero-rise; transform-origin: 50% 40%; will-change: transform; }
     .scene-hero .hero-showcase-cap { animation-name: hero-cap; }
+    /* The page opens about 90px into this timeline (the scroll padding), which is
+       up to 10% of it on the shortest screens, so the copy holds still until 11%:
+       otherwise it starts already lifted and sits off-centre before you scroll. */
     @keyframes hero-lift {
-      0%, 6% { opacity: 1; transform: none; }
+      0%, 11% { opacity: 1; transform: none; }
       36%, 100% { opacity: 0; transform: translateY(-12svh) scale(0.96); visibility: hidden; }
     }
     @keyframes hero-rise {
